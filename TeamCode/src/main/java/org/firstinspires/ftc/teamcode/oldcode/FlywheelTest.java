@@ -7,13 +7,14 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
+import org.firstinspires.ftc.teamcode.StarterBotDrive;
+
 
 @TeleOp
 public class FlywheelTest extends OpMode
 {
-
-   public DcMotorEx FlywheelMotor;
-   public DcMotor HexMotor;
+   private DcMotorEx FlywheelMotor;
+   private DcMotor Grip;
    public double HighVelocity = 1700;
    public double LowVelocity = 1600;
    double curTargetVelocity = HighVelocity;
@@ -25,14 +26,12 @@ public class FlywheelTest extends OpMode
     @Override
     public void init()
     {
-        HexMotor = hardwareMap.get(DcMotor.class, "curry");
-        HexMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        HexMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        FlywheelMotor = hardwareMap.get(DcMotorEx.class,"launcher");
+        Grip = hardwareMap.get(DcMotor.class, "windmill");
 
-
-        FlywheelMotor = hardwareMap.get(DcMotorEx.class, "kevind");
+        Grip.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         FlywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        FlywheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, D, F);
         FlywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         telemetry.addLine("init complete");
@@ -42,7 +41,7 @@ public class FlywheelTest extends OpMode
     @Override
     public void loop()
     {
-        HexMotor.setPower(0.4);
+        Grip.setPower(1.0);
         // get all gamepad commands
         // set target velocity
         // update telemetry
