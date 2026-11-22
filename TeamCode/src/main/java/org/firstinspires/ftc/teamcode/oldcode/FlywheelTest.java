@@ -15,8 +15,8 @@ public class FlywheelTest extends OpMode
 {
    private DcMotorEx FlywheelMotor;
    private DcMotor Grip;
-   public double HighVelocity = 1700;
-   public double LowVelocity = 1600;
+   public double HighVelocity = 1600;
+   public double LowVelocity = 1400;
    double curTargetVelocity = HighVelocity;
    double F = 0;
    double P = 0;

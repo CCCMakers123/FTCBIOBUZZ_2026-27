@@ -10,16 +10,13 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 public class StarterBotDrive {
 
-    PIDFCoefficients pidfCoefficients = new PIDFCoefficients(311,0,0.8,12.4);
+
     private DcMotor leftFrontDrive;
     private DcMotor leftBackDrive;
     private DcMotor rightFrontDrive;
     private DcMotor rightBackDrive;
-    public DcMotorEx launcher;
     public DcMotorEx intake;
-
     public DcMotor windmill;
-
     public CRServo leftwheel;
     public CRServo rightwheel;
 
@@ -30,7 +27,6 @@ public class StarterBotDrive {
         leftBackDrive = hwMap.get(DcMotor.class, "left_back_drive");
         rightBackDrive = hwMap.get(DcMotor.class, "right_back_drive");
         intake = hwMap.get(DcMotorEx.class, "intake");
-        launcher = hwMap.get(DcMotorEx.class, "launcher");
         windmill = hwMap.get(DcMotor.class, "windmill");
         leftwheel = hwMap.get(CRServo.class, "leftgrip");
         rightwheel = hwMap.get(CRServo.class, "rightgrip");
@@ -45,9 +41,6 @@ public class StarterBotDrive {
         leftBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         rightFrontDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         rightBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         windmill.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
