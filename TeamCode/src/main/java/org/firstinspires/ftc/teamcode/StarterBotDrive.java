@@ -16,9 +16,9 @@ public class StarterBotDrive {
     private DcMotor rightFrontDrive;
     private DcMotor rightBackDrive;
     public DcMotorEx intake;
-    public DcMotor windmill;
-    public CRServo leftwheel;
-    public CRServo rightwheel;
+    public DcMotor rightGrip;
+    public DcMotor leftGrip;
+
 
     public void init(HardwareMap hwMap)
     {
@@ -27,9 +27,10 @@ public class StarterBotDrive {
         leftBackDrive = hwMap.get(DcMotor.class, "left_back_drive");
         rightBackDrive = hwMap.get(DcMotor.class, "right_back_drive");
         intake = hwMap.get(DcMotorEx.class, "intake");
-        windmill = hwMap.get(DcMotor.class, "windmill");
-        leftwheel = hwMap.get(CRServo.class, "leftgrip");
-        rightwheel = hwMap.get(CRServo.class, "rightgrip");
+
+
+        rightGrip = hwMap.get(DcMotor.class, "rightGrip");
+        leftGrip = hwMap.get(DcMotor.class, "leftGrip");
 
 
         leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
@@ -42,7 +43,8 @@ public class StarterBotDrive {
         rightFrontDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         rightBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        windmill.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rightGrip.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        leftGrip.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
 
 
@@ -66,10 +68,7 @@ public class StarterBotDrive {
         rightBackDrive.setPower(maxSpeed * (backRightPower/maxPower));
     }
 
-    public void intakePower (double power)
-    {
-        intake.setPower(-power);
-        leftwheel.setPower(-power);
-        rightwheel.setPower(power);
-    }
+    public void intakePower (double power) {intake.setPower(-power);}
+
+    public void push (double power) {rightGrip.setPower(power); leftGrip.setPower(-power);}
 }
