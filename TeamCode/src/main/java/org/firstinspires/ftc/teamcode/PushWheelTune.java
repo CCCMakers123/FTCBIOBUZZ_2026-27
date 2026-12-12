@@ -1,10 +1,15 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
+import org.firstinspires.ftc.teamcode.PIDF.Flywheel;
+
+@TeleOp
 public class PushWheelTune extends OpMode
 {
     public double HighVelocity = 1700;
@@ -18,6 +23,8 @@ public class PushWheelTune extends OpMode
     private DcMotorEx leftGrip;
     private DcMotorEx rightGrip;
 
+    Flywheel flywheel = new Flywheel();
+
     @Override
     public void init()
     {
@@ -30,7 +37,9 @@ public class PushWheelTune extends OpMode
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, D, F);
         leftGrip.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         rightGrip.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+        leftGrip.setDirection(DcMotorSimple.Direction.REVERSE);
         telemetry.addLine("init complete");
+        flywheel.init(hardwareMap);
     }
 
     @Override
@@ -89,6 +98,8 @@ public class PushWheelTune extends OpMode
 
         double curVelocity = (leftGrip.getVelocity() + rightGrip.getVelocity())/2 ;
         double error = curTargetVelocity - curVelocity;
+
+        flywheel.setVelocity(1100);
 
         telemetry.addData("Target Velocity", curTargetVelocity);
         telemetry.addData("Current Velocity", "%.2f", curVelocity);

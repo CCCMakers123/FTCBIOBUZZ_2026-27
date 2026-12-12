@@ -16,8 +16,8 @@ public class StarterBotDrive {
     private DcMotor rightFrontDrive;
     private DcMotor rightBackDrive;
     public DcMotorEx intake;
-    public DcMotor rightGrip;
-    public DcMotor leftGrip;
+    public DcMotorEx rightGrip;
+    public DcMotorEx leftGrip;
 
 
     public void init(HardwareMap hwMap)
@@ -29,14 +29,18 @@ public class StarterBotDrive {
         intake = hwMap.get(DcMotorEx.class, "intake");
 
 
-        rightGrip = hwMap.get(DcMotor.class, "rightGrip");
-        leftGrip = hwMap.get(DcMotor.class, "leftGrip");
+        PIDFCoefficients wheelPID = new PIDFCoefficients(20,0,0,12.571);
+        rightGrip = hwMap.get(DcMotorEx.class, "rightGrip");
+        leftGrip = hwMap.get(DcMotorEx.class, "leftGrip");
+        leftGrip.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, wheelPID);
+        rightGrip.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, wheelPID);
 
 
         leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
+        leftGrip.setDirection(DcMotorSimple.Direction.REVERSE);
 
         leftFrontDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         leftBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -69,6 +73,6 @@ public class StarterBotDrive {
     }
 
     public void intakePower (double power) {intake.setPower(-power);}
+    public void push (double velocity) {leftGrip.setVelocity(velocity); rightGrip.setVelocity(velocity);}
 
-    public void push (double power) {rightGrip.setPower(power); leftGrip.setPower(-power);}
 }
